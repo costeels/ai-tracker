@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ИИ-трекер PR-CY: что нейросети советуют вместо вас</title>
-<meta name="description" content="ИИ-трекер PR-CY каждый день задаёт ChatGPT, Google AI, Yandex AI, DeepSeek и Алисе вопросы ваших клиентов и показывает, советуют ли там ваш сайт.">
+<meta name="description" content="Обзор ИИ-трекера PR-CY: пять нейросетей, региональные проверки, автоматический подбор конкурентов и открытая формула видимости. Сравнение с Ahrefs Brand Radar и Semrush AI Visibility.">
 <style>
   :root{
     --bg:#0f1115;
@@ -14,24 +14,26 @@
     --text:#e7e9ee;
     --muted:#9aa3b2;
     --accent:#4f8cff;
+    --accent-soft:rgba(79,140,255,.12);
+    --good:#3ecf8e;
   }
   *{box-sizing:border-box}
   body{
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
   header{border-bottom:1px solid var(--line);padding:18px 0}
   header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
   .brand{font-weight:600;letter-spacing:.2px}
   .brand span{color:var(--muted);font-weight:400}
   header a{font-size:14px}
-  .hero{padding:64px 0 40px}
+  .hero{padding:60px 0 36px}
   .kicker{
     display:inline-block;
     font-size:12px;
@@ -73,12 +75,25 @@
     padding:18px;
   }
   .card p{margin:0;color:var(--muted);font-size:15px}
+  figure{margin:26px 0 0}
+  figure img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+  .shot-narrow{max-width:520px}
   table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
-  th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-  td.num{font-variant-numeric:tabular-nums;text-align:right}
-  .bar{display:inline-block;height:8px;border-radius:4px;background:var(--accent);vertical-align:middle;margin-right:8px}
-  .bar.dim{background:#3a4150}
+  th:first-child,td:first-child{width:31%}
+  .cmp td:not(:first-child){font-size:14px}
+  .yes{color:var(--good)}
+  .dim{color:var(--muted)}
+  .scroll{overflow-x:auto}
   ol.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0}
   ol.steps li{position:relative;padding:0 0 20px 42px}
   ol.steps li::before{
@@ -89,7 +104,7 @@
     display:flex;align-items:center;justify-content:center;
     font-size:13px;font-weight:600;
     color:var(--accent);
-    background:rgba(79,140,255,.12);
+    background:var(--accent-soft);
     border:1px solid rgba(79,140,255,.35);
   }
   ol.steps strong{display:block;margin-bottom:2px}
@@ -98,11 +113,23 @@
   details summary{cursor:pointer;font-weight:500}
   details p{margin:10px 0 0;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
+  code{background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:14px}
+  .formula{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:15px;
+    color:var(--muted);
+    margin-top:18px;
+  }
+  .formula b{color:var(--text);font-weight:600}
   @media (max-width:640px){
     h1{font-size:30px}
     .lead{font-size:17px}
     .grid{grid-template-columns:1fr}
     .hero{padding:40px 0 24px}
+    table{font-size:14px}
   }
 </style>
 </head>
@@ -121,17 +148,25 @@
     <div class="kicker">Видимость в нейросетях</div>
     <h1>Кого нейросеть советует вместо вас</h1>
     <p class="lead">
-      Клиент спрашивает у ChatGPT, Алисы или DeepSeek, кого выбрать. В ответ нейросеть
-      называет три-пять компаний, и дальше человек смотрит только их.
-      ИИ-трекер PR-CY каждый день задаёт эти вопросы пяти нейросетям и показывает,
-      попадает ли в ответы ваш сайт.
+      Клиент спрашивает у ChatGPT, Алисы или DeepSeek, кого выбрать. В ответ нейросеть называет
+      три-пять компаний, и дальше человек смотрит только их. ИИ-трекер PR-CY каждый день задаёт
+      эти вопросы пяти нейросетям и показывает, попадает ли в ответы ваш сайт, на каком месте
+      и кто назван рядом с вами.
     </p>
     <div class="cta">
       <a class="btn primary" href="https://pr-cy.ru/features/ai-tracker/">Проверить свой бренд</a>
-      <a class="btn" href="#how">Как это устроено</a>
+      <a class="btn" href="#compare">Сравнение с другими сервисами</a>
     </div>
     <p class="note" style="margin-top:14px">7 дней бесплатно на тарифе «Про»</p>
   </div>
+
+  <figure>
+    <img src="images/app-overview.png" alt="Экран ИИ-трекера: вкладки нейросетей, видимость, упоминания, средняя позиция и доля голоса, таблица промптов по датам" width="675" height="555" loading="lazy">
+    <figcaption>
+      Ответы по пяти нейросетям: сверху сводка за период, ниже каждый промпт с местом по датам.
+      Скриншот из интерфейса на демо-примере.
+    </figcaption>
+  </figure>
 
   <section>
     <h2>Почему ответ в чате важнее выдачи</h2>
@@ -156,48 +191,155 @@
   </section>
 
   <section>
-    <h2>Что считает трекер</h2>
-    <p class="muted">По каждому промпту и каждой нейросети за день:</p>
-    <table>
-      <thead>
-        <tr><th>Показатель</th><th>Что значит</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Советуют вас</td><td>Доля ответов, где упомянут ваш сайт или бренд</td></tr>
-        <tr><td>Место в ответе</td><td>Каким по счёту вас назвали среди других компаний</td></tr>
-        <tr><td>Доля среди конкурентов</td><td>Ваши упоминания от всех упоминаний компаний в ответах (Share of Voice)</td></tr>
-        <tr><td>Тон</td><td>Позитивный, нейтральный, негативный или смешанный: как ответ говорит именно о вас</td></tr>
-        <tr><td>Источники</td><td>Страницы, на которые опиралась нейросеть</td></tr>
-      </tbody>
-    </table>
+    <h2>Что видно в отчёте</h2>
 
-    <h3 style="margin-top:34px">Пример: доля ответов с упоминанием сайта</h3>
-    <table>
-      <thead>
-        <tr><th>Нейросеть</th><th class="num">Упоминаний</th><th>Доля ответов</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>ChatGPT</td><td class="num">18 / 40</td><td><span class="bar" style="width:90px"></span>45 %</td></tr>
-        <tr><td>Google AI</td><td class="num">14 / 40</td><td><span class="bar" style="width:70px"></span>35 %</td></tr>
-        <tr><td>Yandex AI</td><td class="num">11 / 40</td><td><span class="bar" style="width:55px"></span>28 %</td></tr>
-        <tr><td>DeepSeek</td><td class="num">6 / 40</td><td><span class="bar dim" style="width:30px"></span>15 %</td></tr>
-        <tr><td>Алиса</td><td class="num">3 / 40</td><td><span class="bar dim" style="width:15px"></span>8 %</td></tr>
-      </tbody>
-    </table>
-    <p class="note" style="margin-top:10px">Цифры в таблице показывают вид отчёта, это не данные аккаунта.</p>
+    <h3 style="margin-top:22px">Ответ целиком: бренды, места, источники</h3>
+    <p class="muted">По каждому промпту хранится полный текст ответа, список названных компаний по порядку и страницы, на которые опиралась модель.</p>
+    <figure>
+      <img class="shot-narrow" src="images/answer-sources.png" alt="Карточка ответа: бренды в ответе по порядку, источники и текст ответа нейросети" width="1060" height="1120" loading="lazy">
+      <figcaption>Один ответ ChatGPT на вопрос про остекление: кто на первом месте, на что сослалась модель.</figcaption>
+    </figure>
 
-    <h3 style="margin-top:34px">Динамика за каждый день</h3>
-    <p class="muted">Ответы нейросетей меняются медленнее выдачи, зато видно, после каких правок на сайте и публикаций о вас это произошло. Фильтры в истории сохраняются в адресе страницы, ссылку можно отправить коллеге или клиенту.</p>
+    <h3 style="margin-top:34px">Доля голоса среди конкурентов</h3>
+    <p class="muted">Share of Voice считает, какую часть упоминаний в ответах занимаете вы и каждый конкурент. Не «вы есть или вас нет», а кто чаще звучит в вашей нише.</p>
+    <figure>
+      <img src="images/share-of-voice.png" alt="График видимости по дням и доли голоса за неделю: вы 31 %, конкуренты 27, 18, 14 и 10 %" width="675" height="330" loading="lazy">
+      <figcaption>Слева видимость по дням, ниже доля голоса за неделю и изменение у каждого участника.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:34px">Промпты с тегами</h3>
+    <p class="muted">Десятки вопросов раскладываются по темам: окна, отзывы, конкуренты. Если вопросов не придумали, их подберёт ИИ по вашей теме.</p>
+    <figure>
+      <img class="shot-narrow" src="images/prompts.png" alt="Список промптов с тегами и кнопкой подобрать с ИИ" width="1060" height="1300" loading="lazy">
+      <figcaption>Промпты с тегами, фильтр по теме и подбор вопросов.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:34px">Бренд и варианты написания</h3>
+    <p class="muted">Нейросеть напишет «ОкноТека», «Окно-тека» или «Oknoteka». Все варианты добавляются один раз, и упоминание засчитывается при любом написании.</p>
+    <figure>
+      <img class="shot-narrow" src="images/brand-aliases.png" alt="Бренд Окна Мастер и варианты написания: ОкнаМастер, Окна-Мастер, OknaMaster" width="1125" height="760" loading="lazy">
+      <figcaption>До 10 брендов в проекте, у каждого свой набор написаний.</figcaption>
+    </figure>
   </section>
 
-  <section id="how">
+  <section>
+    <h2>Как считаются цифры (и почему это важно)</h2>
+    <p class="muted">Многие трекеры показывают «упомянут или нет». Здесь видимость зависит от места в ответе, поэтому перескок с пятого места на первое видно в процентах, а не как одинаковую галочку.</p>
+    <div class="formula">
+      <b>Видимость одного промпта</b> = (11 − место) × 10. Первое место даёт 100, десятое даёт 10,
+      дальше десятого 0. <b>Видимость за день</b> это среднее по всем промптам и нейросетям.
+      <br><br>
+      <b>Доля голоса</b> = ваша видимость, делённая на сумму видимости всех брендов в тех же ответах.
+      Так конкурент, которого называют в каждом ответе на втором месте, честно обгоняет вас
+      с первым местом в двух ответах из десяти.
+    </div>
+    <p style="margin-top:18px">Формула открыта, поэтому любую цифру в отчёте можно проверить вручную по текстам ответов. Ручной пересчёт пяти нейросетей за месяц и есть та работа, которую трекер делает вместо вас.</p>
+  </section>
+
+  <section>
+    <h2>Что здесь сделано автоматически</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Конкуренты берутся из ответов</h3>
+        <p>Список конкурентов не нужно вводить. Трекер сам вытаскивает из ответов все компании, которые нейросеть назвала рядом с вами, и ранжирует их по числу упоминаний.</p>
+      </div>
+      <div class="card">
+        <h3>Названия сводятся к одному бренду</h3>
+        <p>«Google Workspace», «Gmail» и «Google» считаются одним брендом, как и «Zoho CRM» с «Bigin by Zoho». Sub-продукты, регистр и падежи не раздувают список конкурентов.</p>
+      </div>
+      <div class="card">
+        <h3>Новые бренды заводятся сами</h3>
+        <p>Бренд, впервые встреченный в ответе, попадает в базу в момент проверки. Руками ничего заводить не надо ни для себя, ни для конкурентов.</p>
+      </div>
+      <div class="card">
+        <h3>Одна модель, несколько регионов</h3>
+        <p>Google AI и Yandex AI проверяются с регионом, языком и устройством. Одну нейросеть можно поставить в Москве на компьютер и в Новосибирске на телефон, ответы будут разные.</p>
+      </div>
+      <div class="card">
+        <h3>Честный пустой ответ</h3>
+        <p>Отчёт различает три случая: ответ получен и вас назвали, ответ получен и не назвали, ответа не было. Пропуск не выдаётся за ноль упоминаний.</p>
+      </div>
+      <div class="card">
+        <h3>Ссылка на отчёт без входа</h3>
+        <p>Фильтры в истории сохраняются в адресе страницы. Ссылку можно отправить клиенту или коллеге, он увидит тот же срез данных.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>Сравнение с другими сервисами</h2>
+    <p class="muted">Цифры о конкурентах взяты с их открытых страниц 11 декабря 2026. Сильные стороны не скрываю: у Ahrefs огромная база промптов, у Semrush связка с SEO-данными и контент-планом.</p>
+    <div class="scroll">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th></th>
+            <th>PR-CY ИИ-трекер</th>
+            <th>Ahrefs Brand Radar</th>
+            <th>Semrush AI Visibility Toolkit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Русские нейросети (Yandex AI, Алиса)</td>
+            <td class="yes">Да, обе</td>
+            <td class="dim">Нет. AI Overviews, AI Mode, ChatGPT, Gemini, Perplexity, Claude</td>
+            <td class="dim">Нет. ChatGPT, Perplexity, Gemini, AI Mode, AI Overviews; Claude и DeepSeek только в Enterprise</td>
+          </tr>
+          <tr>
+            <td>Регион, язык и устройство в одной модели</td>
+            <td class="yes">Да, для Google AI и Yandex AI</td>
+            <td class="dim">Проверки по платформам, гео-настроек в описании нет</td>
+            <td class="dim">Гео-настроек в описании нет</td>
+          </tr>
+          <tr>
+            <td>Конкуренты</td>
+            <td class="yes">Собираются из ответов, вводить не нужно</td>
+            <td class="dim">Есть бенчмарк по конкурентам</td>
+            <td class="dim">Есть анализ конкурентов</td>
+          </tr>
+          <tr>
+            <td>Позиции в поиске и аудит сайта в том же проекте</td>
+            <td class="yes">Да, в одном тарифе</td>
+            <td class="dim">Да, но отдельными подписками Ahrefs</td>
+            <td class="dim">Да, в подписке Semrush</td>
+          </tr>
+          <tr>
+            <td>Формула видимости</td>
+            <td class="yes">Открыта: место в ответе переводится в баллы</td>
+            <td class="dim">Не раскрыта</td>
+            <td class="dim">Не раскрыта</td>
+          </tr>
+          <tr>
+            <td>Код на сайт</td>
+            <td class="yes">Не нужен</td>
+            <td class="dim">Для трекинга не нужен</td>
+            <td class="dim">Для трекинга не нужен</td>
+          </tr>
+          <tr>
+            <td>Цена</td>
+            <td>От 990 ₽/мес за весь PR-CY, трекер входит в тарифы</td>
+            <td class="dim">Свои промпты от €46,7/мес, индекс от €179/мес, все модели €654/мес</td>
+            <td class="dim">От $199/мес за Semrush с обоими тулкитами</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Цены конкурентов в валюте их прайса и без налогов. Свои лимиты и цены смотрите на <a href="https://pr-cy.ru/prices/">странице тарифов</a>: тарифы меняются, цифра на этой странице фиксирует дату проверки.</p>
+
+    <h3 style="margin-top:34px">Что из этого следует на практике</h3>
+    <p class="muted">Если ваши клиенты пишут в ChatGPT и Perplexity, подойдут и зарубежные сервисы: у них больше готовых промптов и глубже связка с контент-планом. Если клиенты спрашивают Алису и Yandex AI или выбирают компанию в конкретном городе, зарубежные трекеры этот кусок просто не видят: в их списке платформ нет ни Алисы, ни Yandex AI, а гео задаётся не везде.</p>
+    <p class="muted">Второе отличие не про модели, а про работу. Конкурентов не надо перечислять и следить за написаниями, потому что список строится из самих ответов. Для агентства с десятком клиентов это разница между «завёл и смотрю» и «полдня настраивал бренды».</p>
+  </section>
+
+  <section>
     <h2>Как это устроено</h2>
     <ol class="steps">
-      <li><strong>Добавьте проект и бренд</strong><span>Домен, название и варианты написания: «ОкноТека», «Окно-тека», Oknoteka. До 10 брендов в проекте. Упоминание засчитается, даже если нейросеть исказила название.</span></li>
-      <li><strong>Соберите промпты</strong><span>Вопросы, которые клиенты задают менеджерам, и ключевые фразы, переписанные как вопрос. Если идей нет, нажмите «Подбор запросов с AI», и нейросеть предложит варианты по вашей теме. Теги разложат промпты по группам.</span></li>
-      <li><strong>Выберите нейросети и расписание</strong><span>ChatGPT, Google AI, Yandex AI, DeepSeek и Алиса. Для Google AI и Yandex AI задаются регион, язык и устройство, одну нейросеть можно проверять в нескольких настройках, например в Москве и в Новосибирске.</span></li>
-      <li><strong>Разберите ответ</strong><span>По каждому промпту есть полный текст ответа, список названных компаний, ваше место, тон и источники. Открывать пять чатов вручную больше не нужно.</span></li>
-      <li><strong>Исправьте и перепроверьте</strong><span>Расскажите о компании там, откуда нейросеть берёт данные, и дайте на своём сайте прямые ответы на эти вопросы. Работу с ответами в нейросетях называют GEO-оптимизацией. Динамика покажет, сработало или нет.</span></li>
+      <li><strong>Добавьте проект и бренд</strong><span>Домен, название и варианты написания. До 10 брендов в проекте: свой бренд и бренды клиентов, если работаете агентством.</span></li>
+      <li><strong>Соберите промпты</strong><span>Вопросы, которые клиенты задают менеджерам, и ключевые фразы, переписанные как вопрос. Если идей нет, нажмите «Подобрать с ИИ», нейросеть предложит варианты по вашей теме. Теги разложат промпты по группам.</span></li>
+      <li><strong>Выберите нейросети и дни проверки</strong><span>ChatGPT, Google AI, Yandex AI, DeepSeek и Алиса. Для Google AI и Yandex AI задаются регион, язык и устройство, одну нейросеть можно проверять в нескольких настройках.</span></li>
+      <li><strong>Разберите ответы</strong><span>По каждому промпту полный текст ответа, места брендов, тон упоминания и источники. По всем промптам вместе: видимость, доля голоса и динамика по дням.</span></li>
+      <li><strong>Исправьте и перепроверьте</strong><span>Расскажите о компании там, откуда нейросеть берёт данные, и дайте на своём сайте прямые ответы на вопросы. Работу с ответами в нейросетях называют GEO-оптимизацией. Динамика покажет, сработало или нет.</span></li>
     </ol>
   </section>
 
@@ -206,7 +348,7 @@
     <div class="grid">
       <div class="card"><h3>SEO-специалистам</h3><p>Видно, каких промптов у бренда нет и на какие страницы опирается модель. Позиции в поиске лежат рядом, в том же проекте.</p></div>
       <div class="card"><h3>PR и маркетингу</h3><p>Что нейросеть пишет о продукте и каким тоном. Тема репутации перестаёт проверяться вручную.</p></div>
-      <div class="card"><h3>Владельцам сайтов</h3><p>Проверки идут по расписанию, отчёт по пять нейросетей в одном окне. Специалист для этого не нужен.</p></div>
+      <div class="card"><h3>Владельцам сайтов</h3><p>Проверки по расписанию, пять нейросетей в одном окне. Специалист для этого не нужен.</p></div>
       <div class="card"><h3>Агентствам</h3><p>Каждый клиент в своём проекте. Ссылку на отфильтрованную историю можно приложить к отчёту.</p></div>
     </div>
   </section>
@@ -234,8 +376,12 @@
       <p>Да, для этого есть отдельный инструмент «ИИ-проверка»: вводите запросы и сразу видите, есть ли ваш сайт в ответах Google и Яндекса.</p>
     </details>
     <details>
+      <summary>Что расходится с зарубежными сервисами по цифрам?</summary>
+      <p>Список моделей. Алисы и Yandex AI нет ни у Ahrefs, ни у Semrush: в их наборах ChatGPT, Gemini, Perplexity, Google AI Mode и AI Overviews. Прогноз по русскоязычной аудитории эти сервисы не дают, и это не их недочёт, а другой рынок.</p>
+    </details>
+    <details>
       <summary>Сколько стоит?</summary>
-      <p>ИИ-трекер входит в тарифы PR-CY, проверки расходуют лимиты. В пробном периоде он доступен бесплатно. Цены на странице <a href="https://pr-cy.ru/tariffs/">Тарифы и цены</a>.</p>
+      <p>ИИ-трекер входит в тарифы PR-CY, проверки расходуют лимиты. В пробном периоде он доступен бесплатно. Цены на странице <a href="https://pr-cy.ru/prices/">Тарифы и цены</a>.</p>
     </details>
   </section>
 
@@ -249,7 +395,8 @@
 
 <footer>
   <div class="wrap">
-    Обзор подготовлен командой PR-CY. Числа в таблице иллюстративные.
+    Обзор подготовлен командой PR-CY. Скриншоты из интерфейса на демо-примерах.
+    Цены и списки моделей конкурентов проверены 11 декабря 2026.
     · <a href="https://pr-cy.ru/">pr-cy.ru</a>
   </div>
 </footer>
