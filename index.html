@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PR-CY AI Tracker — обзор сервиса мониторинга брендов в ИИ</title>
+<meta name="description" content="Обзор PR-CY AI Tracker: как проверить, что нейросети отвечают про ваш бренд, кто попадает в ответы и как это исправить.">
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#171a21;
+    --panel-2:#1d212a;
+    --line:#2a2f3a;
+    --text:#e7e9ee;
+    --muted:#9aa3b2;
+    --accent:#4f8cff;
+    --good:#3ecf8e;
+    --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:18px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .brand{font-weight:600;letter-spacing:.2px}
+  .brand span{color:var(--muted);font-weight:400}
+  header a{font-size:14px}
+  .hero{padding:64px 0 40px}
+  .kicker{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid rgba(79,140,255,.35);
+    background:rgba(79,140,255,.08);
+    padding:4px 10px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{font-size:40px;line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:46em}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;
+    padding:11px 20px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid var(--line);
+    color:var(--text);
+    background:var(--panel-2);
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:hover{text-decoration:none;filter:brightness(1.08)}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 14px;letter-spacing:-.01em}
+  h3{font-size:17px;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px;
+  }
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+  th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+  .bar{display:inline-block;height:8px;border-radius:4px;background:var(--accent);vertical-align:middle;margin-right:8px}
+  .bar.dim{background:#3a4150}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0}
+  ol.steps li{position:relative;padding:0 0 20px 42px}
+  ol.steps li::before{
+    counter-increment:s;
+    content:counter(s);
+    position:absolute;left:0;top:0;
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:600;
+    color:var(--accent);
+    background:rgba(79,140,255,.12);
+    border:1px solid rgba(79,140,255,.35);
+  }
+  ol.steps strong{display:block;margin-bottom:2px}
+  ol.steps span{color:var(--muted);font-size:15px}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details summary{cursor:pointer;font-weight:500}
+  details p{margin:10px 0 0;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
+  code{background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:14px}
+  @media (max-width:640px){
+    h1{font-size:30px}
+    .lead{font-size:17px}
+    .grid{grid-template-columns:1fr}
+    .hero{padding:40px 0 24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">PR-CY <span>/ обзор инструментов</span></div>
+    <a href="https://pr-cy.ru/features/ai-tracker/">Открыть AI Tracker →</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">AI visibility</div>
+    <h1>Что нейросети говорят о вашем бренде</h1>
+    <p class="lead">
+      Люди всё чаще спрашивают не у поиска, а у ChatGPT, Gemini, Perplexity, DeepSeek и GigaChat.
+      Эти модели не показывают десять синих ссылок — они называют несколько компаний и объясняют выбор.
+      PR-CY AI Tracker проверяет, попадаете ли вы в этот ответ, кто попадает вместо вас и по каким запросам.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://pr-cy.ru/features/ai-tracker/">Проверить свой бренд</a>
+      <a class="btn" href="https://pr-cy.ru/features/ai-tracker/">Как это работает</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Зачем это нужно</h2>
+    <p class="muted">Позиции в поиске больше не описывают картину целиком.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Ответ вместо выдачи</h3>
+        <p>Пользователь получает готовый список из 3–5 компаний. Если вас там нет, вы не участвуете в выборе — даже если стоите первым в Google.</p>
+      </div>
+      <div class="card">
+        <h3>Промпт вместо ключа</h3>
+        <p>Запросы в нейросетях — это фразы вроде «посоветуй сервис для…». Их нужно отдельно собирать и отслеживать, обычные ключи тут не работают.</p>
+      </div>
+      <div class="card">
+        <h3>Источники ответа</h3>
+        <p>Модель ссылается на конкретные страницы. Понятно, чей контент она цитирует и где вам нужно быть, чтобы вас упомянули.</p>
+      </div>
+      <div class="card">
+        <h3>Конкуренты рядом</h3>
+        <p>В каждом ответе видно, кого назвали вместо вас. Это прямой список соперников за внимание, а не абстрактный бенчмарк.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Что показывает</h2>
+
+    <h3 style="margin-top:22px">Видимость бренда по моделям</h3>
+    <p class="muted">Доля ответов, где бренд упомянут, по каждой нейросети за период.</p>
+    <table>
+      <thead>
+        <tr><th>Нейросеть</th><th class="num">Упоминаний</th><th>Доля ответов</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ChatGPT</td><td class="num">18 / 40</td><td><span class="bar" style="width:90px"></span>45 %</td></tr>
+        <tr><td>Gemini</td><td class="num">14 / 40</td><td><span class="bar" style="width:70px"></span>35 %</td></tr>
+        <tr><td>Perplexity</td><td class="num">11 / 40</td><td><span class="bar" style="width:55px"></span>28 %</td></tr>
+        <tr><td>DeepSeek</td><td class="num">6 / 40</td><td><span class="bar dim" style="width:30px"></span>15 %</td></tr>
+        <tr><td>GigaChat</td><td class="num">3 / 40</td><td><span class="bar dim" style="width:15px"></span>8 %</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:10px;font-size:14px">Цифры выше — пример того, как выглядит отчёт, а не данные конкретного аккаунта.</p>
+
+    <h3 style="margin-top:34px">Ответы по промптам</h3>
+    <p class="muted">Для каждого запроса хранится полный текст ответа модели: кого назвала, в каком порядке, на что сослалась.</p>
+
+    <h3 style="margin-top:34px">Динамика</h3>
+    <p class="muted">Повторные проверки показывают, растёт упоминаемость или падает, и после каких изменений на сайте это произошло.</p>
+  </section>
+
+  <section>
+    <h2>Как пользоваться</h2>
+    <ol class="steps">
+      <li><strong>Добавьте проект</strong><span>Домен и название бренда — по ним строятся проверки.</span></li>
+      <li><strong>Соберите промпты</strong><span>Запросы, которые ваша аудитория задаёт нейросетям: категория, задача, сравнение с конкурентом.</span></li>
+      <li><strong>Запустите проверку</strong><span>Сервис опрашивает выбранные модели и сохраняет ответы целиком.</span></li>
+      <li><strong>Разберите отчёт</strong><span>Где вас нет, кто есть вместо вас и на какие страницы ссылаются модели.</span></li>
+      <li><strong>Исправьте и перепроверьте</strong><span>Контент, упоминания, страницы-сравнения — и новая проверка через несколько недель.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Кому подойдёт</h2>
+    <div class="grid">
+      <div class="card"><h3>SEO и контент</h3><p>Видно, какой контент модели цитируют, и какие темы закрывать в первую очередь.</p></div>
+      <div class="card"><h3>Маркетинг и PR</h3><p>Проверка репутации в ответах: что модель говорит о продукте, если спросить напрямую.</p></div>
+      <div class="card"><h3>Продукт и аналитика</h3><p>Сравнение с конкурентами по доле упоминаний в одной нише.</p></div>
+      <div class="card"><h3>Агентства</h3><p>Отчёт для клиента: динамика видимости в нейросетях как отдельная метрика.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Вопросы</h2>
+    <details>
+      <summary>Это то же самое, что отслеживание позиций в поиске?</summary>
+      <p>Нет. Позиции считают место ссылки в выдаче. Здесь измеряется присутствие бренда в тексте ответа нейросети — это другая метрика и другие запросы.</p>
+    </details>
+    <details>
+      <summary>Можно ли посмотреть, что именно ответила модель?</summary>
+      <p>Да, ответы сохраняются целиком: список упомянутых компаний, порядок, источники.</p>
+    </details>
+    <details>
+      <summary>Насколько часто нужно проверять?</summary>
+      <p>Ответы моделей меняются медленнее поисковой выдачи. Достаточно регулярных прогонов — важна динамика, а не ежедневное значение.</p>
+    </details>
+    <details>
+      <summary>Сколько это стоит?</summary>
+      <p>Инструмент входит в тарифы PR-CY, лимиты зависят от плана. Актуальные условия — на странице <a href="https://pr-cy.ru/features/ai-tracker/">AI Tracker</a>.</p>
+    </details>
+  </section>
+
+  <section style="border-top:none;padding-bottom:56px">
+    <h2>Попробовать</h2>
+    <p class="muted">Проверка занимает несколько минут: добавляете домен и промпты, получаете первый отчёт по моделям.</p>
+    <div class="cta"><a class="btn primary" href="https://pr-cy.ru/features/ai-tracker/">Открыть PR-CY AI Tracker</a></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Обзор подготовлен командой PR-CY. Пример отчёта в таблице — иллюстративный, не данные реального аккаунта.
+    · <a href="https://pr-cy.ru/">pr-cy.ru</a>
+  </div>
+</footer>
+
+</body>
+</html>
